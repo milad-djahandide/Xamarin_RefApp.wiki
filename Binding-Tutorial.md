@@ -7,7 +7,7 @@ This document contains tutorial topics about binding in Xamarin.
 
 ## 1-Intra-Binding
 
-''' xaml
+```xaml
              <StackLayout Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Center">
                 <Label 
                     Text="{Binding
@@ -16,4 +16,4 @@ This document contains tutorial topics about binding in Xamarin.
                     />
                 <Slider WidthRequest="100" x:Name="Slider"/>
             </StackLayout>
-'''
+```
