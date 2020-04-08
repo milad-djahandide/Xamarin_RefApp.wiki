@@ -9,9 +9,9 @@ This document contains tutorial topics about binding in Xamarin.
 
 ```xaml
 <Label 
-    Text="**{Binding**
-    **Source={x:Reference Slider},**
-    **Path=Value, StringFormat='Value is: {0:F2}'}**"
+    Text="{Binding
+    Source={x:Reference Slider},
+    Path=Value, StringFormat='Value is: {0:F2}'}"
     />
-<Slider **x:Name="Slider"**/>
+<Slider x:Name="Slider"/>
 ```
