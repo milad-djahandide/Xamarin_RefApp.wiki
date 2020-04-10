@@ -8,7 +8,11 @@ This document contains tutorial topics about binding in Xamarin.
 
 [3- Create a control with custom bindable property](#3-bindable-property)
 
-[4- Binding to a converter](#4-converters)
+[4- Markup Extensions](#4-markup-extensions)
+
+[5- Binding to a converter](#5-binding-to-a-converter)
+
+[6- Multi Binding](#6-multi-binding)
 
 ## 1-Intra-Binding
 
@@ -131,4 +135,33 @@ then it can be used in another control like this:
     </TableView>
 </ContentPage>
 ```
-## 4-Converters
+## 4-Markup Extensions
+this is used to bind to any type of object by passing parameters in xaml format
+
+Example:
+Code behind:
+```c#
+using Xamarin.Forms;
+using Xamarin.Forms.Xaml;
+
+namespace ExampleNameSpace
+{
+    [ContentProperty("ResourceId")]
+    public class EmbeddedImage : IMarkupExtension
+    {
+        public string ResourceId { get; set; }
+        public object ProvideValue(IServiceProvider serviceProvider)
+        {
+            if (String.IsNullOrWhiteSpace(ResourceId))
+                return null;
+            return ImageSource.FromResource(ResourceId, Assembly.GetExecutingAssembly());
+        }
+    }
+}
+```
+xaml
+```xaml
+<ContentPage ...  xmlns:local="clr-namespace:MoshHamedaniExamples">
+   <Image ...  Source="{local:EmbeddedImage ResourceId = MoshHamedaniExamples.Assets.Images.dunkey.jpg}" />
+</ContentPage>
+```
